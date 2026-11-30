@@ -1,0 +1,10 @@
+params,val_auc,rank
+"{""learning_rate"": 0.5, ""n_estimators"": 200}",0.8754782400765184,1
+"{""learning_rate"": 0.5, ""n_estimators"": 100}",0.875298900047824,2
+"{""learning_rate"": 0.5, ""n_estimators"": 50}",0.8745815399330463,3
+"{""learning_rate"": 1.5, ""n_estimators"": 50}",0.8598756575801051,4
+"{""learning_rate"": 1.0, ""n_estimators"": 200}",0.859636537541846,5
+"{""learning_rate"": 1.5, ""n_estimators"": 200}",0.8573648971783836,6
+"{""learning_rate"": 1.5, ""n_estimators"": 100}",0.8559301769488282,7
+"{""learning_rate"": 1.0, ""n_estimators"": 100}",0.8528813964610235,8
+"{""learning_rate"": 1.0, ""n_estimators"": 50}",0.8497130559540891,9

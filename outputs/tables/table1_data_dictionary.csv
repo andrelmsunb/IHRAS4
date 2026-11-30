@@ -1,0 +1,14 @@
+feature,type,n_missing,n_unique,min,max,values
+age,numeric,0,41,29.0,77.0,
+sex,categorical,0,2,0.0,1.0,"0, 1"
+cp,categorical,0,4,1.0,4.0,"1, 2, 3, 4"
+trestbps,numeric,0,50,94.0,200.0,
+chol,numeric,0,152,126.0,564.0,
+fbs,categorical,0,2,0.0,1.0,"0, 1"
+restecg,categorical,0,3,0.0,2.0,"0, 1, 2"
+thalach,numeric,0,91,71.0,202.0,
+exang,categorical,0,2,0.0,1.0,"0, 1"
+oldpeak,numeric,0,40,0.0,6.2,
+slope,categorical,0,3,1.0,3.0,"1, 2, 3"
+ca,numeric,4,4,0.0,3.0,"0, 1, 2, 3"
+thal,categorical,2,3,3.0,7.0,"3, 6, 7"

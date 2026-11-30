@@ -1,0 +1,42 @@
+# Single source of truth for every stochastic and design choice of the study.
+# Manuscript: "A Machine Learning Approach for Enhanced Accuracy in Heart Disease Prediction"
+seed: 42                       # global random_state (split, folds, estimators, permutations)
+
+data:                          # dataset cited in the manuscript (ref. b1, Data Availability Statement)
+  page: https://archive.ics.uci.edu/dataset/45/heart+disease
+  archive_url: https://archive.ics.uci.edu/static/public/45/heart+disease.zip
+  folder: data
+  sites: [cleveland]           # the 303-record subset analysed in the manuscript
+  zero_as_missing: []          # Cleveland has no impossible zeros
+  sha256:
+    cleveland: a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8
+    hungarian: d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796
+    switzerland: 834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314
+    va: e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f
+
+preprocessing: manuscript      # Table 2: impute ca (median) and thal (mode) only
+
+split:                         # stratified three-way split, sizes as stated in Table 2
+  test_n: 60
+  val_n: 61                    # remaining 182 samples are the training set
+
+report: full                   # full = calculations/ demonstration; variant = summary file only
+
+cv:
+  n_splits: 5
+  repeat_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]   # run-to-run stability (10 seeds x 5 folds)
+
+tuning:                        # the four models tuned in the manuscript (Table 6)
+  scoring: roc_auc
+  models: [svm_rbf, adaboost, logreg, svm_linear]
+
+final:
+  model: svm_rbf
+  threshold: 0.5
+  bootstrap_B: 2000
+
+importance:
+  n_repeats: 30
+  scoring: roc_auc
+
+alpha: 0.05

@@ -1,0 +1,396 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "seed": 42
+  },
+  "timing_s": {
+    "step_01_data": 0.01,
+    "step_02_eda": 0.02,
+    "step_03_split": 0.02,
+    "step_04_preprocessing": 0.02,
+    "step_05_model_comparison": 19.07,
+    "step_06_delong": 0.03,
+    "step_07_tuning": 10.35,
+    "step_08_final_model": 0.04,
+    "step_09_test_evaluation": 3.72,
+    "step_10_importance": 1.85
+  },
+  "data": {
+    "n": 303,
+    "n_features": 13,
+    "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "sha256": {
+      "cleveland": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+    },
+    "sites": {
+      "cleveland": {
+        "n": 303,
+        "disease": 139
+      }
+    },
+    "zero_as_missing": [],
+    "n_disease": 139,
+    "n_no_disease": 164,
+    "pct_disease": 0.45874587458745875,
+    "pct_no_disease": 0.5412541254125413,
+    "num_distribution": {
+      "0": 164,
+      "1": 55,
+      "2": 36,
+      "3": 35,
+      "4": 13
+    },
+    "missing": {
+      "ca": 4,
+      "thal": 2
+    },
+    "ranges": {
+      "age": [
+        29.0,
+        77.0
+      ],
+      "sex": [
+        0.0,
+        1.0
+      ],
+      "cp": [
+        1.0,
+        4.0
+      ],
+      "trestbps": [
+        94.0,
+        200.0
+      ],
+      "chol": [
+        126.0,
+        564.0
+      ],
+      "fbs": [
+        0.0,
+        1.0
+      ],
+      "restecg": [
+        0.0,
+        2.0
+      ],
+      "thalach": [
+        71.0,
+        202.0
+      ],
+      "exang": [
+        0.0,
+        1.0
+      ],
+      "oldpeak": [
+        0.0,
+        6.2
+      ],
+      "slope": [
+        1.0,
+        3.0
+      ],
+      "ca": [
+        0.0,
+        3.0
+      ],
+      "thal": [
+        3.0,
+        7.0
+      ]
+    }
+  },
+  "eda": {
+    "pearson_ca_target": {
+      "n": 299.0,
+      "r_with_target": 0.4604424994712623,
+      "p": 4.268994667778897e-17
+    },
+    "pearson_oldpeak_exang": {
+      "r": 0.2882228077827655,
+      "p": 3.306724771342991e-07
+    },
+    "strongest": "thal",
+    "medians": {
+      "ca_no_disease": 0.0,
+      "ca_disease": 1.0,
+      "oldpeak_no_disease": 0.2,
+      "oldpeak_disease": 1.4
+    }
+  },
+  "split": {
+    "train": {
+      "n": 182,
+      "disease": 83,
+      "no_disease": 99,
+      "pct_disease": 0.45604395604395603
+    },
+    "validation": {
+      "n": 61,
+      "disease": 28,
+      "no_disease": 33,
+      "pct_disease": 0.45901639344262296
+    },
+    "test": {
+      "n": 60,
+      "disease": 28,
+      "no_disease": 32,
+      "pct_disease": 0.4666666666666667
+    },
+    "train+validation": {
+      "n": 243,
+      "disease": 111,
+      "no_disease": 132,
+      "pct_disease": 0.4567901234567901
+    }
+  },
+  "preprocessing": {
+    "ca_median_train": 0.0,
+    "thal_mode_train": 3.0,
+    "thal_categories": [
+      3.0,
+      6.0,
+      7.0
+    ],
+    "n_model_inputs": 15,
+    "model_inputs": [
+      "ca__ca",
+      "thal__thal_3.0",
+      "thal__thal_6.0",
+      "thal__thal_7.0",
+      "rest__age",
+      "rest__sex",
+      "rest__cp",
+      "rest__trestbps",
+      "rest__chol",
+      "rest__fbs",
+      "rest__restecg",
+      "rest__thalach",
+      "rest__exang",
+      "rest__oldpeak",
+      "rest__slope"
+    ],
+    "check_train_mean_after_scaling": 3.196466290679022e-16,
+    "mode": "manuscript",
+    "missing_by_partition": {
+      "train": {
+        "ca": 1
+      },
+      "validation": {
+        "thal": 1
+      },
+      "test": {
+        "ca": 3,
+        "thal": 1
+      }
+    }
+  },
+  "comparison": {
+    "ranking_by_cv_accuracy": [
+      "adaboost",
+      "logreg",
+      "svm_linear",
+      "nbayes",
+      "rforest",
+      "gboost",
+      "svm_rbf",
+      "knn",
+      "dtree"
+    ],
+    "ranking_by_cv_auc": [
+      "logreg",
+      "svm_linear",
+      "adaboost",
+      "nbayes",
+      "rforest",
+      "svm_rbf",
+      "gboost",
+      "knn",
+      "dtree"
+    ],
+    "top4_by_cv_accuracy": [
+      "adaboost",
+      "logreg",
+      "svm_linear",
+      "nbayes"
+    ]
+  },
+  "delong": {
+    "oof_train": {
+      "n_comparisons": 36,
+      "n_significant_holm": 8
+    },
+    "validation": {
+      "n_comparisons": 36,
+      "n_significant_holm": 8
+    }
+  },
+  "tuning": {
+    "svm_rbf": {
+      "label": "SVM (RBF)",
+      "n_combinations": 16,
+      "n_fits": 81,
+      "grid_time_s": 1.1632721000351012,
+      "best_params": "{\"C\": 10, \"gamma\": 0.01}",
+      "cv_auc_default": 0.8408030185758515,
+      "cv_auc_tuned": 0.8671807275541795,
+      "cv_auc_gain": 0.02637770897832803,
+      "val_auc_default": 0.9242424242424242,
+      "val_auc_tuned": 0.9231601731601732,
+      "val_auc_gain": -0.0010822510822510178,
+      "best_params_valselect": "{\"C\": 1, \"gamma\": 0.01}",
+      "val_auc_valselect": 0.9329004329004329,
+      "n_ties_valselect": 2
+    },
+    "adaboost": {
+      "label": "AdaBoost",
+      "n_combinations": 9,
+      "n_fits": 46,
+      "grid_time_s": 4.937392899999395,
+      "best_params": "{\"learning_rate\": 0.5, \"n_estimators\": 50}",
+      "cv_auc_default": 0.8597871517027864,
+      "cv_auc_tuned": 0.8614899380804953,
+      "cv_auc_gain": 0.0017027863777089314,
+      "val_auc_default": 0.8939393939393939,
+      "val_auc_tuned": 0.8971861471861472,
+      "val_auc_gain": 0.0032467532467532756,
+      "best_params_valselect": "{\"learning_rate\": 0.5, \"n_estimators\": 50}",
+      "val_auc_valselect": 0.8971861471861472,
+      "n_ties_valselect": 1
+    },
+    "logreg": {
+      "label": "Logistic Reg.",
+      "n_combinations": 6,
+      "n_fits": 31,
+      "grid_time_s": 0.39467240002704784,
+      "best_params": "{\"C\": 1, \"solver\": \"liblinear\"}",
+      "cv_auc_default": 0.8708397832817336,
+      "cv_auc_tuned": 0.8708397832817336,
+      "cv_auc_gain": 0.0,
+      "val_auc_default": 0.9188311688311688,
+      "val_auc_tuned": 0.9188311688311688,
+      "val_auc_gain": 0.0,
+      "best_params_valselect": "{\"C\": 0.1, \"solver\": \"liblinear\"}",
+      "val_auc_valselect": 0.9285714285714286,
+      "n_ties_valselect": 2
+    },
+    "svm_linear": {
+      "label": "Linear SVM",
+      "n_combinations": 4,
+      "n_fits": 21,
+      "grid_time_s": 1.4125034000026062,
+      "best_params": "{\"C\": 1}",
+      "cv_auc_default": 0.8691660216718267,
+      "cv_auc_tuned": 0.8691660216718267,
+      "cv_auc_gain": 0.0,
+      "val_auc_default": 0.9123376623376623,
+      "val_auc_tuned": 0.9123376623376623,
+      "val_auc_gain": 0.0,
+      "best_params_valselect": "{\"C\": 0.1}",
+      "val_auc_valselect": 0.9253246753246753,
+      "n_ties_valselect": 1
+    }
+  },
+  "final_model": {
+    "model": "svm_rbf",
+    "label": "SVM (RBF)",
+    "params": {
+      "C": 10,
+      "gamma": 0.01
+    },
+    "selection_rule": "as in the manuscript (config final.model)",
+    "best_by_val_auc": "svm_rbf",
+    "best_by_val_accuracy": "svm_rbf",
+    "best_by_cv_auc": "logreg",
+    "n_fit": 243,
+    "fit_time_s": 0.011202100024092942,
+    "predict_time_s_60": 0.003895999980159104,
+    "n_support_vectors": 111
+  },
+  "final": {
+    "model": "svm_rbf",
+    "params": {
+      "C": 10,
+      "gamma": 0.01
+    },
+    "n_fit": 243,
+    "n_test": 60,
+    "threshold": 0.5,
+    "confusion": {
+      "TP": 26,
+      "TN": 26,
+      "FP": 6,
+      "FN": 2
+    },
+    "metrics": {
+      "accuracy": 0.8666666666666667,
+      "precision": 0.8125,
+      "recall": 0.9285714285714286,
+      "specificity": 0.8125,
+      "f1": 0.8666666666666667,
+      "ppv": 0.8125,
+      "npv": 0.9285714285714286
+    },
+    "auc": 0.9430803571428572,
+    "auc_se_delong": 0.0326443641600283,
+    "auc_ci_delong": [
+      0.8790985790909916,
+      1.0
+    ],
+    "auc_ci_bootstrap": [
+      0.8671875,
+      0.9955357142857143
+    ],
+    "youden_dev_oof": {
+      "threshold": 0.46317310793948596,
+      "J": 0.6820229320229321,
+      "sensitivity": 0.8108108108108109,
+      "specificity": 0.8712121212121212
+    },
+    "youden_on_test": {
+      "threshold": 0.5625662276226316,
+      "J": 0.8035714285714286,
+      "sensitivity": 0.9285714285714286,
+      "specificity": 0.875
+    },
+    "metrics_at_youden_dev": {
+      "accuracy": 0.8666666666666667,
+      "precision": 0.8125,
+      "recall": 0.9285714285714286,
+      "specificity": 0.8125,
+      "f1": 0.8666666666666667,
+      "ppv": 0.8125,
+      "npv": 0.9285714285714286
+    }
+  },
+  "importance": {
+    "baseline_test_auc": 0.9430803571428572,
+    "top3": [
+      "ca",
+      "cp",
+      "slope"
+    ],
+    "ranks": {
+      "ca": 1,
+      "cp": 2,
+      "slope": 3,
+      "exang": 4,
+      "thalach": 5,
+      "thal": 6,
+      "fbs": 7,
+      "trestbps": 8,
+      "oldpeak": 9,
+      "age": 10,
+      "sex": 11,
+      "restecg": 12,
+      "chol": 13
+    },
+    "n_features_80pct": 4
+  },
+  "runtime_s": 35.1
+}

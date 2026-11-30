@@ -1,0 +1,19 @@
+N,model,label,accuracy,precision,f1,accuracy_is_k_over_N,k,n_matrices,matrices
+60,svm_rbf,SVM (RBF),86.9,88.0,84.6,False,,0,
+60,adaboost,AdaBoost,85.2,84.6,82.4,False,,0,
+60,logreg,Logistic Reg.,85.2,87.5,83.0,False,,0,
+60,knn,KNN,83.6,85.7,82.1,False,,0,
+60,svm_linear,Linear SVM,82.0,83.3,80.0,False,,0,
+60,gboost,Gradient Boost.,82.0,84.0,80.0,False,,0,
+60,nbayes,Naive Bayes,80.3,82.1,78.6,False,,0,
+60,rforest,Random Forest,77.0,78.9,75.0,False,,0,
+60,dtree,Decision Tree,73.8,75.0,72.4,False,,0,
+61,svm_rbf,SVM (RBF),86.9,88.0,84.6,True,53.0,2,"binary: TP 22, FP 3, FN 5, TN 31; negative class: TP 31, FP 5, FN 3, TN 22"
+61,adaboost,AdaBoost,85.2,84.6,82.4,True,52.0,0,
+61,logreg,Logistic Reg.,85.2,87.5,83.0,True,52.0,0,
+61,knn,KNN,83.6,85.7,82.1,True,51.0,0,
+61,svm_linear,Linear SVM,82.0,83.3,80.0,True,50.0,0,
+61,gboost,Gradient Boost.,82.0,84.0,80.0,True,50.0,0,
+61,nbayes,Naive Bayes,80.3,82.1,78.6,True,49.0,0,
+61,rforest,Random Forest,77.0,78.9,75.0,True,47.0,0,
+61,dtree,Decision Tree,73.8,75.0,72.4,True,45.0,2,"binary: TP 21, FP 7, FN 9, TN 24; negative class: TP 24, FP 9, FN 7, TN 21"

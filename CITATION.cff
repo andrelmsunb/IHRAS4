@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "heartcdss: reproducibility package and calculation demonstration for 'A Machine Learning Approach for Enhanced Accuracy in Heart Disease Prediction'"
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+keywords:
+  - heart disease
+  - clinical decision support
+  - machine learning
+  - DeLong test
+  - reproducibility
+  - TRIPOD
+authors:
+  - family-names: Serrano
+    given-names: Andre Luiz Marques
+    orcid: "https://orcid.org/0000-0001-5182-0496"
+  - family-names: Rodrigues
+    given-names: Gabriel Arquelau Pimenta
+    orcid: "https://orcid.org/0000-0002-4502-2153"
+  - family-names: Bispo
+    given-names: Guilherme Dantas
+    orcid: "https://orcid.org/0000-0002-4938-2076"
+  - family-names: Goncalves
+    given-names: Vinicius Pereira
+    orcid: "https://orcid.org/0000-0002-3771-2605"
+  - family-names: Rocha
+    given-names: Geraldo Pereira
+  - family-names: Peixoto
+    given-names: Maria Gabriela Mendonça
+  - family-names: Bonacin
+    given-names: Rodrigo
+    orcid: "https://orcid.org/0000-0003-3441-0887"
+  - family-names: Regino
+    given-names: Andre Gomes
+    orcid: "https://orcid.org/0000-0001-9814-1482"
+  - family-names: Ibanez
+    given-names: Marilyn Minicucci
+  - family-names: Meneguette
+    given-names: Rodolfo Ippolito
+    orcid: "https://orcid.org/0000-0003-2982-4006"
+references:
+  - type: dataset
+    title: "Heart Disease"
+    authors:
+      - family-names: Janosi
+        given-names: Andras
+      - family-names: Steinbrunn
+        given-names: William
+      - family-names: Pfisterer
+        given-names: Matthias
+      - family-names: Detrano
+        given-names: Robert
+    year: 1989
+    doi: 10.24432/C52P4X
+    publisher:
+      name: UCI Machine Learning Repository

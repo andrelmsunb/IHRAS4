@@ -1,0 +1,6 @@
+# data are downloaded by scripts/download_data.py (never committed)
+data/
+__pycache__/
+.pytest_cache/
+.venv/
+outputs/stages/
