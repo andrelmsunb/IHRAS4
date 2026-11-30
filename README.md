@@ -186,6 +186,6 @@ library versions (Platt scaling and tree ensembles); `outputs/results.json` reco
 
 ## 8. Licence and data
 
-Code: MIT (`LICENSE`). Data are **not redistributed**; `scripts/download_data.py` fetches them from the page cited
+Code: MIT (`LICENSE`). A copy of the data is included in `data/` (redistributed under CC BY 4.0); `scripts/download_data.py` re-fetches them from the page cited
 in the manuscript (Janosi, Steinbrunn, Pfisterer & Detrano, 1989, *Heart Disease*, UCI Machine Learning Repository,
 https://doi.org/10.24432/C52P4X, CC BY 4.0). Cite this package with `CITATION.cff`.
